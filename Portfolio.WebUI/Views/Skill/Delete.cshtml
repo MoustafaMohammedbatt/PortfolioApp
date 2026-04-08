@@ -1,0 +1,31 @@
+﻿@model Portfolio.Core.Skill
+
+@{
+    ViewData["Title"] = "Delete Skill";
+}
+
+<div class="container py-4">
+    <h1 class="display-4 text-danger">⚠️ Delete Skill</h1>
+
+    <h3>Are you sure you want to delete the skill "@Model.Name"? This action cannot be undone.</h3>
+    <hr />
+
+    <div class="card bg-light border-danger p-4 mb-4">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Category)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Category)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Level)</dt>
+            <dd class="col-sm-9">Level @Model.Level / 10</dd>
+        </dl>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger me-2">Confirm Deletion</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

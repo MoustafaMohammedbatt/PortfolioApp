@@ -1,0 +1,88 @@
+﻿@model Portfolio.WebUI.ViewModels.ProjectViewModel
+
+@{
+    ViewData["Title"] = "Create Project";
+}
+
+<div class="container py-5">
+
+    <h1 class="display-4 fw-bold text-center mb-4 text-info">Add New Project 🔨</h1>
+    <p class="text-center text-muted mb-5">
+        Showcase your latest work, including links and a featured image.
+    </p>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow-lg p-md-5 p-3 border-0 rounded-4">
+
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row">
+
+                        <!-- LEFT COLUMN: Project Details -->
+                        <div class="col-md-6">
+                            <h5 class="mb-3 text-secondary">Basic Details</h5>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Title" class="form-control" placeholder="e.g., E-Commerce Platform" />
+                                <label asp-for="Title">Project Title</label>
+                                <span asp-validation-for="Title" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <textarea asp-for="Description" class="form-control" placeholder="A detailed description of the project..." rows="5" style="height: 150px;"></textarea>
+                                <label asp-for="Description">Description</label>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: Links & Image -->
+                        <div class="col-md-6 border-start pt-4 pt-md-0">
+                            <h5 class="mb-3 text-secondary">Links & Media</h5>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="GitHubUrl" class="form-control" placeholder="e.g., https://github.com/..." />
+                                <label asp-for="GitHubUrl">GitHub Repository URL (Optional)</label>
+                                <span asp-validation-for="GitHubUrl" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="LiveDemoUrl" class="form-control" placeholder="e.g., https://live.demo.com/..." />
+                                <label asp-for="LiveDemoUrl">Live Demo URL (Optional)</label>
+                                <span asp-validation-for="LiveDemoUrl" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label asp-for="ImageFile" class="form-label fw-semibold">Project Image (Optional)</label>
+                                <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" />
+                                <span class="text-muted small d-block">Upload a featured screenshot or logo.</span>
+                                <span asp-validation-for="ImageFile" class="text-danger small"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">
+                            <i class="fas fa-times me-2"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-info text-white px-4 rounded-pill shadow-sm">
+                            <i class="fas fa-save me-2"></i> Create Project
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

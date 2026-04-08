@@ -1,0 +1,92 @@
+﻿@model Portfolio.WebUI.ViewModels.ProjectViewModel
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <div class="card-header bg-white border-0 text-center">
+                    <h1 class="display-5 fw-bold text-info">
+                        <i class="fas fa-pencil-alt me-2"></i> Edit Project: @Model.Title
+                    </h1>
+                    <p class="text-muted mb-0">Update the details for your portfolio piece.</p>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm rounded-3"></div>
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="ImageUrl" /> @* Keep track of the existing URL for file service logic *@
+
+                        <div class="row">
+                            <div class="col-12 mb-4">
+                                <label asp-for="Title" class="form-label fw-semibold">Project Title</label>
+                                <input asp-for="Title" class="form-control form-control-lg rounded-pill" placeholder="e.g., E-commerce Platform" />
+                                <span asp-validation-for="Title" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-12 mb-4">
+                                <label asp-for="Description" class="form-label fw-semibold">Description</label>
+                                <textarea asp-for="Description" class="form-control rounded-3" rows="5" placeholder="A detailed description of the project, technologies used, and your contribution."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="GitHubUrl" class="form-label fw-semibold"><i class="fab fa-github me-1"></i> GitHub Repository URL (Optional)</label>
+                                <input asp-for="GitHubUrl" class="form-control rounded-pill" placeholder="https://github.com/your-repo" />
+                                <span asp-validation-for="GitHubUrl" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="LiveDemoUrl" class="form-label fw-semibold"><i class="fas fa-external-link-alt me-1"></i> Live Demo URL (Optional)</label>
+                                <input asp-for="LiveDemoUrl" class="form-control rounded-pill" placeholder="https://livedemo.com" />
+                                <span asp-validation-for="LiveDemoUrl" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-12 mb-5">
+                                <label asp-for="ImageFile" class="form-label fw-semibold">Replace Project Image (Optional)</label>
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <div class="d-flex align-items-center mb-3 p-3 bg-light rounded-3 shadow-sm">
+                                        <div class="me-3">
+                                            <img src="@Model.ImageUrl"
+                                                 alt="Current Image"
+                                                 style="height: 100px; width: 100px; object-fit: cover;"
+                                                 class="rounded-3 border border-3 border-secondary" />
+                                        </div>
+                                        <div>
+                                            <small class="text-muted d-block mb-1">Current Image Preview</small>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="document.getElementById('removeImage').value = 'true'; this.closest('.d-flex').remove();">
+                                                <i class="fas fa-times-circle me-1"></i> Remove Current Image
+                                            </button>
+                                            <input type="hidden" id="removeImage" name="RemoveImage" value="false" />
+                                        </div>
+                                    </div>
+                                }
+                                <input asp-for="ImageFile" type="file" class="form-control" />
+                                <span asp-validation-for="ImageFile" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-12 mt-3 d-flex justify-content-between">
+                                <a asp-action="Index" class="btn btn-lg btn-outline-secondary rounded-pill px-4">
+                                    <i class="fas fa-arrow-left me-2"></i> Back to List
+                                </a>
+                                <button type="submit" class="btn btn-lg btn-info text-white rounded-pill px-5 shadow-lg">
+                                    <i class="fas fa-save me-2"></i> Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,713 @@
+@using Microsoft.AspNetCore.Identity
+@using Portfolio.Core
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+@model AdminDashboard
+
+@if (SignInManager.IsSignedIn(User))
+{
+    {
+        ViewData["Title"] = "Admin Dashboard";
+
+    }
+
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-4 text-dark"><i class="fas fa-tachometer-alt text-primary me-3"></i> Admin Dashboard</h1>
+            <p class="lead text-muted">Quick access and overview of your portfolio content.</p>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col">
+            <div class="alert alert-light  shadow-sm" role="alert">
+                <h4 class="alert-heading text-dark">Welcome Back!</h4>
+                <p>Use the navigation bar above or the cards here to quickly manage your portfolio's content.</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-info"><i class="fas fa-user-circle me-2"></i> Your Profile</h5>
+                    <p class="card-text">Manage your personal details, profile picture, and main biography text.</p>
+                    <a asp-controller="Profile" asp-action="Index" class="btn btn-info btn-sm w-100">
+                        <i class="fas fa-pen me-1"></i> Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-code me-2"></i> Projects & Skills</h5>
+                    <p class="card-text">Manage your showcase and update your technical proficiency levels.</p>
+                    <a asp-controller="Project" asp-action="Index" class="btn btn-outline-primary btn-sm me-2">
+                        <i class="fas fa-arrow-right"></i> Projects
+                    </a>
+                    <a asp-controller="Skill" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-tools"></i> Skills
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-warning"><i class="fas fa-briefcase me-2"></i> History Records</h5>
+                    <p class="card-text">Update your professional experience and educational background.</p>
+                    <a asp-controller="Experience" asp-action="Index" class="btn btn-outline-warning btn-sm me-2">
+                        <i class="fas fa-building"></i> Experience
+                    </a>
+                    <a asp-controller="Education" asp-action="Index" class="btn btn-outline-warning btn-sm">
+                        <i class="fas fa-school"></i> Education
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                        <i class="fas fa-inbox me-2"></i> Messages (@Model.TotalMessages)
+                        <p class="card-text">Check for new inquiries and feedback from portfolio visitors.</p>
+                    <a asp-controller="Contact" asp-action="Index" class="btn btn-success btn-sm w-100">
+                        <i class="fas fa-eye me-1"></i> View Messages
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+        <partial name="_RecentMessages" model="Model.ContactMessages" />
+}
+else
+{
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">ALDevs</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">WhyUs</a></li>
+          <li><a href="#contact">ContactUs</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+            <!-- Hero Section -->
+            <section id="hero" class="hero section light-background">
+
+                <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <div class="hero-content">
+                                <h1 data-aos="fade-up" data-aos-delay="200">
+                                    خلّي فكرتك حقيقة وابدأ رحلتك الرقمية بثقة
+                                </h1>
+
+                                <p data-aos="fade-up" data-aos-delay="300">
+                                    شغلتنا بسيطة… نسمع فكرتك ونحوّلها لمنتج ناجح.
+                                    بنصمّم ونطوّر مواقع، تطبيقات موبايل، وبراند كامل للشركات
+                                    بشكل احترافي وسهل الاستخدام علشان مشروعك يكبر قدام عملاءك.
+                                </p>
+
+                                <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
+                                    <a href="#about" class="btn-primary">ابدأ رحلتك معنا</a>
+                                </div>
+
+                                <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
+                                    <div class="stat-item">
+                                        <div class="stat-number">+3</div>
+                                        <div class="stat-label">مشاريع ناجحة منفذة</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">+95%</div>
+                                        <div class="stat-label">رضا العملاء</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">أفكار حديثة</div>
+                                        <div class="stat-label">نشتغل بأحدث التكنولوجيا</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="hero-image" data-aos="fade-left" data-aos-delay="300">
+                                <img src="./Images/logo.jpg" alt="Software Solutions" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- /Hero Section -->
+            <!-- About Section -->
+            <section id="about" class="about section">
+
+                <!-- Section Title -->
+                <div class="container section-title" data-aos="fade-up">
+                    <span class="subtitle">من نحن</span>
+                    <h2>نبذة عن شركتنا</h2>
+                    <p>
+                        نحن شركة ALDevs المتخصصة في تطوير الحلول البرمجية الحديثة. نساعدك على تحويل فكرتك إلى منتج رقمي يعمل بكفاءة، ويضيف قيمة حقيقية لنمو أعمالك.
+                        رغم أننا شركة ناشئة، إلا أننا نملك شغفًا قويًا، رؤية واضحة، وخبرة عملية في تنفيذ مشاريع حقيقية تترك أثرًا ملموسًا لدى عملائنا.
+                    </p>
+                </div>
+                <!-- End Section Title -->
+
+                <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                    <div class="row align-items-center">
+                        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                            <div class="content">
+                                <h2>نحو حلول مبتكرة وشراكة طويلة الأمد</h2>
+                                <p class="lead">
+                                    فريقنا يعمل بأحدث التقنيات ويضع الجودة في مقدمة أولوياته، لنضمن لك منتجًا احترافيًا قابلًا للتوسع ويحقق أهدافك.
+                                </p>
+
+                                <p>
+                                    نركز على الاستماع، الفهم، والتحليل قبل التنفيذ، مما يساعدنا على بناء حلول دقيقة تلائم احتياجات كل مشروع.
+                                    نحن نعمل بشفافية ونسعى دائمًا لتقديم قيمة حقيقية لا مجرد كتابة كود.
+                                </p>
+
+                                <p>
+                                    هدفنا ليس فقط تنفيذ المشاريع، بل بناء علاقات طويلة الأمد مبنية على الثقة، الالتزام، وتحقيق النجاح المشترك.
+                                </p>
+
+                                <div class="stats-row">
+                                    <div class="stat-item">
+                                        <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="2" data-purecounter-duration="1"></div>
+                                        <div class="stat-label">سنوات خبرة عملية</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1"></div>
+                                        <div class="stat-label">مشاريع منجزة</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1"></div>
+                                        <div class="stat-label">رضا عملاء</div>
+                                    </div>
+                                </div>
+
+                              
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                            <div class="image-wrapper">
+                                <img src="images/dev.jpg" alt="About us" class="img-fluid">
+                                <div class="floating-card" data-aos="zoom-in" data-aos-delay="500">
+                                    <div class="card-content">
+                                        <div class="icon">
+                                            <i class="bi bi-award"></i>
+                                        </div>
+                                        <div class="text">
+                                            <h4>ريادة وتميز</h4>
+                                            <p>نطمح للتميز وبناء مكانة تنافسية في السوق التقني</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- /About Section -->
+            <!-- Services Section -->
+            <section id="services" class="services section">
+
+                <!-- Section Title -->
+                <div class="container section-title" data-aos="fade-up">
+                    <span class="subtitle">خدماتنا</span>
+                    <h2>ماذا نقدم لك؟</h2>
+                    <p>
+                        نساعد الشركات والأفراد على بناء حلول رقمية تحقق قيمة حقيقية.
+                        من الفكرة إلى التنفيذ — نحول رؤيتك إلى منتج يعمل بأعلى جودة،
+                        باستخدام تقنيات حديثة وهندسة برمجية واضحة تدعم نجاح مشروعك.
+                    </p>
+                </div>
+                <!-- End Section Title -->
+
+                <div class="container" data-aos="fade-up" data-aos-delay="100">
+                    <div class="row gy-5">
+
+                        <!-- Service Item -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-code-slash"></i>
+                                </div>
+                                <h3>تطوير مواقع الويب</h3>
+                                <p>
+                                    نبني تطبيقات ويب حديثة سريعة وقابلة للتوسّع — مصممة خصيصاً لتناسب أهداف عملك.
+                                </p>
+                                <a href="service-details.html" class="service-link">
+
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Service Item -->
+                        <!-- Service Item -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-braces"></i>
+                                </div>
+                                <h3>حلول برمجية متكاملة</h3>
+                                <p>
+                                    أنظمة إدارة، لوحات تحكم، ومنصات إلكترونية , نصمم حلولاً ذكية تُبسّط عملك.
+                                </p>
+                                <a href="service-details.html" class="service-link">
+
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Service Item -->
+                        <!-- Service Item -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-brush"></i>
+                                </div>
+                                <h3>تصميم العلامة والواجهة</h3>
+                                <p>
+                                    نصمم هوية بصرية وتجارب مستخدم مميزة تربط علامتك بجمهورك بأسلوب احترافي.
+                                </p>
+                                <a href="service-details.html" class="service-link">
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Service Item -->
+                        <!-- Service Item -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+                                <h3>تطوير تطبيقات الجوال</h3>
+                                <p>
+                                    نبني تطبيقات سريعة وسهلة الاستخدام تدعم نمو أعمالك وتحقق تجربة مستخدم قوية.
+                                </p>
+                                <a href="service-details.html" class="service-link">
+
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Service Item -->
+                        <!-- Service Item -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-lightning-charge"></i>
+                                </div>
+                                <h3>الأتمتة والتحسين</h3>
+                                <p>
+                                    نساعدك على تحسين العمليات وتشغيل الأنظمة لتوفير الوقت وتقليل التكلفة وزيادة الإنتاجية.
+                                </p>
+                                <a href="service-details.html" class="service-link">
+
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Service Item -->
+                        <!-- Service Item -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                </div>
+                                <h3>الدعم والصيانة</h3>
+                                <p>
+                                    لا نبني مجرد نظام — بل نرافقك لضمان الأداء والتحديث والتحسين المستمر.
+                                </p>
+                                <a href="service-details.html" class="service-link">
+
+                                </a>
+                            </div>
+                        </div>
+                        <!-- End Service Item -->
+
+                    </div>
+                </div>
+
+            </section>
+            <!-- /Services Section -->
+            <!-- Why Us Section -->
+            <section id="why-us" class="why-us section">
+
+                <!-- Section Title -->
+                <div class="container section-title" data-aos="fade-up">
+                    <span class="subtitle">لماذا نحن</span>
+                    <h2>لماذا تختارنا؟</h2>
+                    <p>
+                        لأننا نؤمن بأن نجاحك هو نجاحنا، ونقدم حلولاً عملية ومبتكرة تساعدك على تحقيق أهدافك بثقة واحترافية.
+                    </p>
+                </div>
+                <!-- End Section Title -->
+
+                <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                    <div class="row">
+                        <div class="col-lg-6" data-aos="fade-right" id="why" data-aos-delay="200">
+                            <div class="content">
+                                <h2>لماذا تتعاون معنا؟</h2>
+                                <p>
+                                    نوفر نتائج استثنائية بفضل خبرتنا المثبتة، والابتكار المتواصل، والتزامنا الكامل بنجاح عملائنا.
+                                    نهجنا الشامل يضمن لك نمواً مستداماً وميزة تنافسية قوية في السوق.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                            <div class="image-wrapper">
+                                <img src="images/team.jpg" alt="فريق عمل محترف" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="features-grid" data-aos="fade-up" data-aos-delay="400">
+                        <div class="row g-5">
+
+                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <i class="bi bi-lightbulb"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h3>قيادة الابتكار</h3>
+                                        <p>
+                                            نواكب أحدث التقنيات وأساليب العمل لتقديم حلول حديثة تدعم نمو عملك وتحقق نتائج نوعية.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Feature Item -->
+
+                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <i class="bi bi-award"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h3>خبرة موثوقة</h3>
+                                        <p>
+                                            يمتلك فريقنا خبرات متعددة في مجالات متنوعة، مما يضمن تنفيذًا استراتيجيًا وتكتيكيًا يحقق نتائج واضحة ومؤثرة.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Feature Item -->
+
+                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <i class="bi bi-headset"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h3>دعم مستمر 24/7</h3>
+                                        <p>
+                                            نقدم لك متابعة واستجابة فورية على مدار الساعة عبر فرق دعم مخصصة تفهم احتياجاتك وتساعدك بكفاءة.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Feature Item -->
+
+                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <i class="bi bi-graph-up-arrow"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h3>فعالية في التكلفة</h3>
+                                        <p>
+                                            نعمل على تحسين الموارد وتقليل النفقات مع تحقيق أعلى قيمة وعائد استثماري ضمن ميزانيتك المحددة.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Feature Item -->
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- قسم تواصل معنا -->
+            <section id="contact" class="contact section light-background">
+
+                <div class="container section-title" data-aos="fade-up">
+                    <span class="subtitle">تواصل معنا</span>
+                    <h2>يلا نتواصل</h2>
+                    <p>
+                        عندك فكرة أو مشروع؟ كلمنا وهنساعدك نحوله لحاجة حقيقية.
+                    </p>
+                </div>
+
+                <div class="container">
+                    <div class="row gy-4">
+
+                        <!-- الجانب الأيسر - بيانات التواصل -->
+                        <div class="col-lg-5">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="bi bi-chat-dots"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>تواصل معنا</h4>
+                                    <p>جاهزين نتكلم معاك ونبدأ تنفيذ فكرتك.</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-details">
+
+                                <div class="detail-item">
+                                    <div class="detail-icon">
+                                        <i class="bi bi-envelope-open"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <span class="detail-label">راسلنا عبر البريد</span>
+                                        <span class="detail-value">contact@example.com</span>
+                                    </div>
+                                </div>
+
+                                <div class="detail-item">
+                                    <div class="detail-icon">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <span class="detail-label">مقرنا</span>
+                                        <span class="detail-value">القاهرة <br> المنوفية</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- نموذج التواصل -->
+                        <div class="col-lg-7">
+                            <div class="form-wrapper">
+
+                                <div class="form-header">
+                                    <h3>ابعث لنا رسالة</h3>
+                                </div>
+
+                                @if (TempData["Success"] != null)
+                                {
+                                    <div class="alert alert-success">
+                                        @TempData["Success"]
+                                    </div>
+                                }
+
+                                <form asp-controller="Contact" asp-action="Create" method="post">
+                                    @Html.AntiForgeryToken()
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label asp-for="MessageForm.Name">الاسم بالكامل</label>
+                                                <input asp-for="MessageForm.Name" class="form-control" />
+                                                <span asp-validation-for="MessageForm.Name" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label asp-for="MessageForm.Email">البريد الإلكتروني</label>
+                                                <input asp-for="MessageForm.Email" class="form-control" />
+                                                <span asp-validation-for="MessageForm.Email" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="MessageForm.Subject">الموضوع</label>
+                                        <input asp-for="MessageForm.Subject" class="form-control" />
+                                        <span asp-validation-for="MessageForm.Subject" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="MessageForm.Message">الرسالة</label>
+                                        <textarea asp-for="MessageForm.Message" rows="5" class="form-control"></textarea>
+                                        <span asp-validation-for="MessageForm.Message" class="text-danger"></span>
+                                    </div>
+
+                                    <button type="submit" class="submit-btn btn btn-primary">
+                                        <span>إرسال الرسالة</span>
+                                        <i class="bi bi-arrow-left"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+  </main>
+
+        <footer id="footer" class="footer dark-background">
+
+            <div class="container footer-top">
+                <div class="row gy-4">
+
+                    <div class="col-lg-5 col-md-12 footer-about">
+                        <a href="index.html" class="logo d-flex align-items-center">
+                            <span class="sitename">ALDevs</span>
+                        </a>
+                        <p>We build scalable web applications, mobile solutions, cloud systems, and modern digital products to help businesses succeed in the digital era.</p>
+
+                        <div class="social-links d-flex mt-4">
+                            <a href="#"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-6 footer-links">
+                        <h4>Useful Links</h4>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Portfolio</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-2 col-6 footer-links">
+                        <h4>Our Services</h4>
+                        <ul>
+                            <li><a href="#">Web Development</a></li>
+                            <li><a href="#">Mobile Applications</a></li>
+                            <li><a href="#">UI/UX Design</a></li>
+                            <li><a href="#">Cloud Solutions</a></li>
+                            <li><a href="#">Consulting</a></li>
+                            <li><a id="login" asp-area="Identity" asp-page="/Account/Login">Dashboard</a>
+                            <li />
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+                        <h4>Contact Us</h4>
+                        <p>ALDevs Technology Office</p>
+                        <p>Al Menofia – Egypt</p>
+                        <p>Worldwide Solutions</p>
+                        <p><strong>Email:</strong> <span>aldevssoft@gmail.com</span></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <footers class="footer py-4 bg-dark text-white text-center">
+                <div class="container">
+                    <p>&copy; @DateTime.Now.Year —  ALDevs. جميع الحقوق محفوظة.</p>
+                </div>
+            </footers>
+
+        </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+        <script>
+            document.getElementById("contactForm").addEventListener("submit", async function (e) {
+              e.preventDefault();
+
+              const form = e.target;
+              const loading = document.querySelector(".loading");
+              const errorMessage = document.querySelector(".error-message");
+              const sentMessage = document.querySelector(".sent-message");
+
+              loading.style.display = "block";
+              errorMessage.style.display = "none";
+              sentMessage.style.display = "none";
+
+              const data = {
+                name: form.name.value,
+                email: form.email.value,
+                subject: form.subject.value,
+                message: form.message.value
+              };
+
+              try {
+                const response = await fetch("/Contact/Send", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                loading.style.display = "none";
+
+                if (result.success) {
+                  sentMessage.style.display = "block";
+                  form.reset();
+                } else {
+                  errorMessage.innerText = result.message || "Failed to send message";
+                  errorMessage.style.display = "block";
+                }
+
+              } catch (err) {
+                loading.style.display = "none";
+                errorMessage.innerText = "Something went wrong!";
+                errorMessage.style.display = "block";
+              }
+            });
+        </script>
+</body>
+
+}

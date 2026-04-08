@@ -1,0 +1,138 @@
+@using Microsoft.AspNetCore.Identity
+@using Portfolio.Core
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+
+    <!-- Core Meta -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Page Title -->
+    <title>@(ViewData["Title"] ?? "ALDevs")</title>
+
+    <!-- SEO -->
+    <meta name="description" content="ALDevs — Software Development & Web Solutions Company. We build scalable, modern, high-performance applications." />
+    <meta name="keywords" content="ALDevs, software, development, web, asp.net, react, cloud, full stack" />
+    <meta name="author" content="ALDevs Team" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ALDevs — Digital Development Experts" />
+    <meta property="og:description" content="We craft scalable, fast and modern business & web systems." />
+    <meta property="og:image" content="/Images/logo.jpg" />
+    <meta property="og:url" content="https://aldevs.tryasp.net/" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="~/Images/logo.jpg" asp-append-version="true" />
+    <link rel="apple-touch-icon" href="~/Images/logo.jpg" asp-append-version="true" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/assets/vendor/aos/aos.css" />
+    <link rel="stylesheet" href="~/assets/vendor/glightbox/css/glightbox.min.css" />
+    <link rel="stylesheet" href="~/assets/vendor/swiper/swiper-bundle.min.css" />
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="~/assets/css/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+<body>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <header>
+            <nav class="navbar navbar-expand navbar-light bg-white border-bottom shadow-sm">
+                <div class="container-fluid">
+
+                    <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                        <img src="~/Images/logo.jpg" alt="ALDevs Logo" loading="lazy"
+                             style="height:32px;" class="me-2 rounded" />
+                        <span class="fw-bold">ALDevs Admin</span>
+                    </a>
+
+                    <div class="collapse navbar-collapse">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
+                                </a>
+                            </li>
+                        </ul>
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                </div>
+            </nav>
+        </header>
+
+        <main class="container mt-4 pb-5">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <main class="public-wrapper">
+            @RenderBody()
+        </main>
+    }
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <small>© @DateTime.Now.Year — ALDevs Software Company. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+
+    <!-- JS Library Loading -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vendor Scripts -->
+    <script src="~/assets/vendor/aos/aos.js"></script>
+    <script src="~/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="~/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="~/assets/js/main.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif !important;
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navbar-brand img {
+        border-radius: 6px;
+    }
+
+    .public-wrapper {
+        min-height: calc(100vh - 60px);
+        display: block;
+    }
+
+    footer {
+        margin-top: auto;
+        width: 100%;
+    }
+</style>

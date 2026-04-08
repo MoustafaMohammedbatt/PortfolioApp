@@ -1,0 +1,64 @@
+﻿@model dynamic
+
+@{
+    ViewData["Title"] = "Message Sent Successfully";
+}
+
+<style>
+    /* Custom style for professional button hover effect */
+    .btn-primary-custom:hover {
+        transform: translateY(-1px); /* Slight lift */
+        box-shadow: 0 4px 8px rgba(13, 110, 253, 0.4); /* Primary color shadow */
+    }
+
+    .card-title {
+        font-weight: 700; /* Bolder title */
+    }
+
+    /* Style for the checkmark icon */
+    .success-icon {
+        animation: scale-up 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    }
+
+    @@keyframes scale-up {
+        0% {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="row justify-content-center pt-5">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shadow-lg border-success border-3 h-100" style="border-radius: 12px;">
+            <div class="card-body p-4 p-md-5 text-center">
+
+                <i class="fas fa-check-circle text-success mb-4 success-icon" style="font-size: 4.5rem;"></i>
+
+                <h1 class="card-title text-dark mb-3">
+                    Thank You! Your Message is Received.
+                </h1>
+
+                <p class="lead text-muted mb-4">
+                    Your message has been successfully sent to the portfolio owner.
+                </p>
+
+                <p class="text-secondary mb-5">
+                    I appreciate you taking the time to reach out and will respond to your email **as soon as possible.**
+                    If your inquiry is urgent, please allow up to 48 hours for a reply.
+                </p>
+
+                <hr class="my-4">
+
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg btn-primary-custom">
+                    <i class="fas fa-arrow-left me-2"></i> Continue Exploring the Portfolio
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

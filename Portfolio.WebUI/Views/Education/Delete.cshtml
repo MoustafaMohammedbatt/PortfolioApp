@@ -1,0 +1,45 @@
+﻿@model Portfolio.Core.Education
+
+@{
+    ViewData["Title"] = "Delete Education Record";
+}
+
+<div class="container py-5">
+    <h1 class="display-6 fw-bold text-danger mb-4">🗑️ Delete Education Record</h1>
+    <h4 class="text-danger">Are you sure you want to delete this record?</h4>
+    <p class="text-muted">This action cannot be undone.</p>
+
+    <div class="card shadow-lg border-danger border-3 rounded-lg">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">@Model.Institution</h5>
+        </div>
+        <div class="card-body p-4 p-md-5">
+            <dl class="row">
+                <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Degree)</dt>
+                <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Degree)</dd>
+
+                <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.FieldOfStudy)</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.FieldOfStudy)</dd>
+
+                <dt class="col-sm-4 text-muted">Start Date</dt>
+                <dd class="col-sm-8">@Model.StartDate.ToShortDateString()</dd>
+
+                <dt class="col-sm-4 text-muted">End Date</dt>
+                <dd class="col-sm-8">
+                    @(Model.EndDate.HasValue? Model.EndDate.Value.ToShortDateString() : "Present")
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light">
+            <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger me-2 shadow-sm">
+                    <i class="fas fa-trash me-1"></i> Confirm Deletion
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-times me-1"></i> Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

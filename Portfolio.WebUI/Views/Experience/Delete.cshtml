@@ -1,0 +1,46 @@
+﻿@model Experience
+
+@{
+    ViewData["Title"] = "Delete Experience";
+}
+
+<div class="container py-4">
+    <h1 class="display-4 text-danger">⚠️ Delete Experience</h1>
+
+    <h3>Are you sure you want to delete the experience with **@Model.CompanyName**? This action cannot be undone.</h3>
+    <hr />
+
+    <div class="card bg-light border-danger p-4 mb-4">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CompanyName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CompanyName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Role)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Role)</dd>
+
+            <dt class="col-sm-3">Duration</dt>
+            <dd class="col-sm-9">
+                @Model.StartDate.ToShortDateString() -
+                @(Model.EndDate.HasValue? Model.EndDate.Value.ToShortDateString() : "Present")
+            </dd>
+
+            <dt class="col-sm-3">Logo</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.CompanyLogoUrl))
+                {
+                    <img src="@Model.CompanyLogoUrl" alt="@Model.CompanyName Logo" style="max-height: 80px; object-fit: contain;" />
+                }
+                else
+                {
+                    <span>No Logo</span>
+                }
+            </dd>
+        </dl>
+    </div>
+
+    <form asp-action="DeleteConfirmed">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger me-2">Confirm Deletion</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

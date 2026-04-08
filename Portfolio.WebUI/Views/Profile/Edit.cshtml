@@ -1,0 +1,125 @@
+﻿@model Portfolio.WebUI.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container">
+    <h1 class="display-4">✏️ Edit Profile</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImageUrl" /> @* Hidden fields to hold existing URLs for the update logic *@
+                <input type="hidden" asp-for="CvUrl" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="FullName" class="control-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="control-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Bio" class="control-label"></label>
+                    <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Bio" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Phone" class="control-label"></label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Location" class="control-label"></label>
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="LinkedInUrl" class="control-label"></label>
+                    <input asp-for="LinkedInUrl" class="form-control" />
+                    <span asp-validation-for="LinkedInUrl" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="GitHubUrl" class="control-label"></label>
+                    <input asp-for="GitHubUrl" class="form-control" />
+                    <span asp-validation-for="GitHubUrl" class="text-danger"></span>
+                </div>
+
+                <hr />
+                <h4>Current Files</h4>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Profile Image:</strong>
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl" alt="Current Profile Image" style="max-height: 100px; max-width: 100px; border-radius: 50%; display: block; margin-top: 5px;" />
+                            <a href="@Model.ImageUrl" target="_blank" class="text-muted small">View Current Image</a>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No current image.</p>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <strong>CV File:</strong>
+                        @if (!string.IsNullOrEmpty(Model.CvUrl))
+                        {
+                            <p>
+                                <a href="@Model.CvUrl" target="_blank" class="btn btn-sm btn-outline-info mt-2">View Current CV</a>
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No current CV file.</p>
+                        }
+                    </div>
+                </div>
+
+                <hr />
+                <h4>Replace Files (Optional)</h4>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ImageFile" class="control-label">Upload NEW Profile Image (replaces current)</label>
+                    <input asp-for="ImageFile" type="file" class="form-control" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="CvFile" class="control-label">Upload NEW CV File (replaces current)</label>
+                    <input asp-for="CvFile" type="file" class="form-control" />
+                    <span asp-validation-for="CvFile" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Save Changes" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

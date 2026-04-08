@@ -1,0 +1,141 @@
+﻿@model IEnumerable<Portfolio.Core.Project>
+
+@{
+    ViewData["Title"] = "Projects List";
+}
+
+<div class="container py-5">
+
+    <h1 class="display-4 fw-bold text-center mb-4 text-info">Portfolio Projects 🚀</h1>
+    <p class="text-center text-muted mb-5">Manage the showcase of your best work, including images and links.</p>
+
+    <div class="d-flex justify-content-center mb-5">
+        <a asp-action="Create" class="btn btn-info btn-lg text-white shadow-lg rounded-pill px-5 py-3">
+            <i class="fas fa-plus-circle me-2"></i> Add New Project
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-3" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-0">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning text-center m-4 rounded-3" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i> No projects added yet. Get started by clicking "Add New Project"!
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="p-3">@Html.DisplayNameFor(model => model.Title)</th>
+                                <th class="p-3">@Html.DisplayNameFor(model => model.Description)</th>
+                                <th class="p-3 text-center">Image</th>
+                                <th class="p-3 text-center">GitHub</th> @* New Column *@
+                                <th class="p-3 text-center">Live Demo</th> @* New Column *@
+                                <th class="p-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderByDescending(i => i.Id))
+                            {
+                                <tr class="table-row-hover">
+                                    @* Title: Now clickable to view details *@
+                                    <td class="fw-semibold">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="text-info text-decoration-none">
+                                            @Html.DisplayFor(modelItem => item.Title)
+                                        </a>
+                                    </td>
+                                    <td>
+                                        @* Display a truncated description *@
+                                        @(item.Description.Length > 80 ? item.Description.Substring(0, 80) + "..." : item.Description)
+                                    </td>
+                                    <td class="text-center">
+                                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                        {
+                                            @* Image is clickable to view details page *@
+                                            <a asp-action="Details" asp-route-id="@item.Id" title="View Details">
+                                                <img src="@item.ImageUrl"
+                                                     alt="Project Image"
+                                                     class="rounded-3 shadow-sm border border-1"
+                                                     style="height: 60px; width: 60px; object-fit: cover;"
+                                                     onerror="this.onerror=null; this.src='https://placehold.co/60x60/F5F5F5/AAAAAA?text=No+Img';" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">No Image</span>
+                                        }
+                                    </td>
+                                    @* GitHub Link Column *@
+                                    <td class="text-center">
+                                        @if (!string.IsNullOrEmpty(item.GitHubUrl))
+                                        {
+                                            <a href="@item.GitHubUrl" target="_blank" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" title="View on GitHub">
+                                                <i class="fab fa-github fa-lg">Link</i>
+                                            </a>
+                                        }
+                                    </td>
+                                    @* Live Demo Link Column *@
+                                    <td class="text-center">
+                                        @if (!string.IsNullOrEmpty(item.LiveDemoUrl))
+                                        {
+                                            <a href="@item.LiveDemoUrl" target="_blank" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="View Live Demo">
+                                                <i class="fas fa-external-link-alt fa-lg"> Link</i>
+                                            </a>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group" aria-label="Project actions">
+                                            @* Edit button: Icon always visible, text visible on md+ screens *@
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" title="Edit">
+                                                <i class="fas fa-edit"></i><span class="d-none d-md-inline ms-1">Edit</span>
+                                            </a>
+                                            @* Details button: Icon always visible, text visible on lg+ screens *@
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" title="Details">
+                                                <i class="fas fa-info-circle"></i><span class="d-none d-lg-inline ms-1">Details</span>
+                                            </a>
+                                            @* Delete button: Icon always visible, text visible on md+ screens *@
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Delete">
+                                                <i class="fas fa-trash"></i><span class="d-none d-md-inline ms-1">Delete</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom style for professional table row interaction */
+    .table-row-hover:hover {
+        background-color: var(--bs-light);
+        cursor: default; /* Keep cursor standard as only buttons/image are links */
+    }
+
+    /* Ensure table cells have appropriate padding */
+    .table-responsive .table td, .table-responsive .table th {
+        padding: 1rem 0.75rem;
+    }
+
+    /* Action buttons: slightly larger and use responsive display of text labels */
+    @@media (min-width: 768px) {
+        .btn-group .btn {
+            font-size: 0.85rem;
+        }
+    }
+</style>

@@ -1,0 +1,170 @@
+﻿@model IEnumerable<Portfolio.Domain.Entities.Profiles>
+
+@{
+    ViewData["Title"] = "My Profile";
+    var userProfile = Model?.FirstOrDefault();
+}
+
+<div class="container py-5">
+
+    <h1 class="display-5 fw-bold text-center mb-5 text-primary">Your Professional Profile</h1>
+
+    <!-- SUCCESS POPUP -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- ==================================================================================== -->
+    <!-- USER HAS NO PROFILE → SHOW CREATE FORM -->
+    <!-- ==================================================================================== -->
+    @if (userProfile == null)
+    {
+        <div class="card shadow-lg p-4 p-md-5 mb-4 border-0 rounded-4 mx-auto" style="max-width: 900px;">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4 text-secondary">Start Building Your Portfolio</h3>
+                <p class="text-center text-muted mb-4">Please fill in your core details to create your professional profile.</p>
+
+                <form asp-action="CreateInIndex" method="post" enctype="multipart/form-data">
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-user me-2"></i>Full Name</label>
+                            <input name="FullName" class="form-control form-control-lg" placeholder="e.g., Jane Doe" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-briefcase me-2"></i>Title</label>
+                            <input name="Title" class="form-control form-control-lg" placeholder="e.g., Senior Software Engineer" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold"><i class="fas fa-file-alt me-2"></i>Bio</label>
+                            <textarea name="Bio" class="form-control" rows="4" placeholder="A brief, compelling summary of your experience..."></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-envelope me-2"></i>Email</label>
+                            <input name="Email" class="form-control" type="email" placeholder="you@example.com" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-phone me-2"></i>Phone</label>
+                            <input name="Phone" class="form-control" placeholder="(123) 456-7890" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-map-marker-alt me-2"></i>Location</label>
+                            <input name="Location" class="form-control" placeholder="City, Country" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fab fa-linkedin me-2"></i>LinkedIn</label>
+                            <input name="LinkedInUrl" class="form-control" placeholder="https://linkedin.com/in/yourname" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fab fa-github me-2"></i>GitHub</label>
+                            <input name="GitHubUrl" class="form-control" placeholder="https://github.com/yourusername" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-image me-2"></i>Profile Image</label>
+                            <input name="ImageFile" type="file" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="fas fa-file-pdf me-2"></i>CV / Resume</label>
+                            <input name="CvFile" type="file" class="form-control" />
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 mt-4 shadow-sm rounded-pill">
+                        <i class="fas fa-check me-2"></i> Create Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- ==================================================================================== -->
+        <!-- USER HAS PROFILE → SHOW CARD -->
+        <!-- ==================================================================================== -->
+        <div class="card shadow-lg border-0 rounded-4 mx-auto" style="max-width: 900px;">
+            <div class="card-body p-4 p-md-5">
+                <div class="row g-4">
+
+                    <!-- Left Column: Image and Social Links -->
+                    <div class="col-md-4 text-center border-end">
+                        <img src="@userProfile.ImageUrl"
+                             alt="@userProfile.FullName Profile Picture"
+                             class="img-fluid rounded-circle shadow-lg mb-3 border border-3 border-light"
+                             style="width:180px;height:180px;object-fit:cover;"
+                             onerror="this.onerror=null; this.src='https://placehold.co/180x180/E0E0E0/333333?text=Photo';" />
+
+                        <h3 class="h5 fw-bold text-dark mb-1">@userProfile.FullName</h3>
+                        <p class="text-secondary small mb-3">@userProfile.Title</p>
+
+                        <!-- Social Links -->
+                        <div class="d-flex justify-content-center gap-3 mb-4">
+                            @if (!string.IsNullOrEmpty(userProfile.LinkedInUrl))
+                            {
+                                <a href="@userProfile.LinkedInUrl" target="_blank" class="text-primary fs-4" title="LinkedIn">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(userProfile.GitHubUrl))
+                            {
+                                <a href="@userProfile.GitHubUrl" target="_blank" class="text-dark fs-4" title="GitHub">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(userProfile.CvUrl))
+                            {
+                                <a href="@userProfile.CvUrl" target="_blank" class="text-danger fs-4" title="Download CV">
+                                    <i class="fas fa-file-pdf"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Bio and Contact Details -->
+                    <div class="col-md-8">
+                        <h4 class="h5 fw-bold text-primary mb-3">About Me</h4>
+                        <p class="lead mb-4 text-break" style="font-size: 1.1rem; color: #333;">@userProfile.Bio</p>
+
+                        <h4 class="h5 fw-bold text-primary mb-3 mt-4 pt-2 border-top">Contact Information</h4>
+                        <dl class="row">
+                            <dt class="col-sm-3 text-muted"><i class="fas fa-envelope me-2"></i>Email:</dt>
+                            <dd class="col-sm-9"><a href="mailto:@userProfile.Email" class="text-decoration-none">@userProfile.Email</a></dd>
+
+                            <dt class="col-sm-3 text-muted"><i class="fas fa-phone me-2"></i>Phone:</dt>
+                            <dd class="col-sm-9">@userProfile.Phone</dd>
+
+                            <dt class="col-sm-3 text-muted"><i class="fas fa-map-marker-alt me-2"></i>Location:</dt>
+                            <dd class="col-sm-9">@userProfile.Location</dd>
+                        </dl>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <a asp-action="Edit" asp-route-id="@userProfile.Id" class="btn btn-primary btn-lg shadow-sm rounded-pill">
+                                <i class="fas fa-pencil-alt me-2"></i> Edit Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,99 @@
+﻿@model Portfolio.WebUI.ViewModels.ExperienceViewModel
+
+@{
+    ViewData["Title"] = "Add Experience";
+}
+
+<div class="container py-5">
+
+    <h1 class="display-4 fw-bold text-center mb-4 text-primary">Add New Experience ➕</h1>
+    <p class="text-center text-muted mb-5">
+        Document your professional journey. All fields are required unless marked optional.
+    </p>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow-lg p-md-5 p-3 border-0 rounded-4">
+
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row">
+
+                        <!-- LEFT COLUMN: Company Info -->
+                        <div class="col-md-6">
+                            <h5 class="mb-3 text-secondary">Company Details</h5>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="CompanyName" class="form-control" placeholder="e.g., Google, Acme Corp" />
+                                <label asp-for="CompanyName">Company Name</label>
+                                <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Role" class="form-control" placeholder="e.g., Senior Software Engineer" />
+                                <label asp-for="Role">Role / Job Title</label>
+                                <span asp-validation-for="Role" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label asp-for="CompanyLogoFile" class="form-label mb-2 fw-semibold">Company Logo (Optional)</label>
+                                <input asp-for="CompanyLogoFile" type="file" class="form-control" accept="image/*" />
+                                <span asp-validation-for="CompanyLogoFile" class="text-danger small"></span>
+                                <div class="form-text">Accepted file types: images only. Max size 2MB.</div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: Dates & Description -->
+                        <div class="col-md-6 border-start border-md-0 pt-4 pt-md-0">
+                            <h5 class="mb-3 text-secondary">Timeline & Responsibilities</h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label asp-for="StartDate" class="form-label fw-semibold">Start Date</label>
+                                        <input asp-for="StartDate" type="date" class="form-control" />
+                                        <span asp-validation-for="StartDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label asp-for="EndDate" class="form-label fw-semibold">End Date (Current Role?)</label>
+                                        <input asp-for="EndDate" type="date" class="form-control" />
+                                        <span asp-validation-for="EndDate" class="text-muted small d-block">Leave blank if this is your current position.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label asp-for="Description" class="form-label fw-semibold">Description / Key Responsibilities</label>
+                                <textarea asp-for="Description" class="form-control" rows="6" placeholder="Describe your main accomplishments, projects, and daily tasks..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">
+                            <i class="fas fa-times me-2"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4 rounded-pill shadow-sm">
+                            <i class="fas fa-save me-2"></i> Create Experience
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

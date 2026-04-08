@@ -1,0 +1,66 @@
+﻿@model Portfolio.WebUI.ViewModels.ContactMessageViewModel
+
+@{
+    ViewData["Title"] = "Delete Message";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-danger rounded-4">
+                <div class="card-header bg-danger text-white text-center rounded-top-4">
+                    <h1 class="display-6 fw-bold mb-1">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Confirm Deletion
+                    </h1>
+                    <p class="mb-0">Are you sure you want to permanently delete this message?</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h5 class="text-danger mb-3">Message Details:</h5>
+
+                    <dl class="row detail-list p-3 border rounded-3 bg-light mb-4">
+                        <dt class="col-sm-4 text-secondary">@Html.DisplayNameFor(model => model.Name)</dt>
+                        <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Name)</dd>
+
+                        <dt class="col-sm-4 text-secondary">@Html.DisplayNameFor(model => model.Email)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+
+                        <dt class="col-sm-4 text-secondary">@Html.DisplayNameFor(model => model.Subject)</dt>
+                        <dd class="col-sm-8 text-dark">@Html.DisplayFor(model => model.Subject)</dd>
+
+                        <dt class="col-sm-4 text-secondary">@Html.DisplayNameFor(model => model.SentAt)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.SentAt)</dd>
+                    </dl>
+
+                    <h5 class="fw-bold text-danger mb-3"><i class="fas fa-comment-alt me-1"></i> Message Preview</h5>
+                    <div class="p-3 border rounded-3 bg-white shadow-sm" style="max-height: 150px; overflow-y: auto;">
+                        <p class="text-muted small mb-0">@Html.DisplayFor(model => model.Message)</p>
+                    </div>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between pt-3">
+                            <a asp-action="Index" class="btn btn-lg btn-outline-secondary rounded-pill px-4">
+                                <i class="fas fa-times me-2"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-danger rounded-pill px-5 shadow-lg">
+                                <i class="fas fa-trash-alt me-2"></i> Delete Confirmed
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-list dt, .detail-list dd {
+        padding: 0.5rem 0;
+    }
+
+    .detail-list dd {
+        border-bottom: 1px solid #ddd;
+    }
+</style>

@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Portfolio.Core
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    if (SignInManager.IsSignedIn(User))
+    {
+        Layout = "_AdminLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+}

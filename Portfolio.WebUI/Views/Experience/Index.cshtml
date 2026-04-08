@@ -1,0 +1,124 @@
+﻿@model IEnumerable<Experience>
+
+@{
+    ViewData["Title"] = "Work Experience";
+}
+
+<div class="container py-5">
+
+    <h1 class="display-4 fw-bold text-center mb-4 text-primary">Work Experience Timeline</h1>
+
+    <div class="d-flex justify-content-center mb-5">
+        <a asp-action="Create" class="btn btn-success btn-lg shadow-sm rounded-pill">
+            <i class="fas fa-plus-circle me-2"></i> Add New Experience
+        </a>
+    </div>
+
+    @* Success Alert *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center mt-5 rounded-4 shadow-sm" role="alert">
+                    <i class="fas fa-info-circle me-2"></i> No work experiences added yet. Click "Add New Experience" to start building your professional history!
+                </div>
+            }
+
+            @* Experience Timeline Loop *@
+            <div class="timeline">
+                @foreach (var item in Model.OrderByDescending(i => i.EndDate ?? DateTime.MaxValue).ThenByDescending(i => i.StartDate))
+                {
+                    <div class="timeline-item position-relative mb-5 p-4 bg-white rounded-4 shadow-sm border border-2">
+                        <div class="row g-3 align-items-center">
+
+                            @* Logo/Icon *@
+                            <div class="col-md-2 text-center">
+                                @if (!string.IsNullOrEmpty(item.CompanyLogoUrl))
+                                {
+                                    <img src="@item.CompanyLogoUrl"
+                                         alt="@item.CompanyName Logo"
+                                         class="img-fluid rounded-circle border border-secondary border-3"
+                                         style="width: 80px; height: 80px; object-fit: contain;"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/EEEEEE/666666?text=Logo';" />
+                                }
+                                else
+                                {
+                                    <div class="d-flex align-items-center justify-content-center mx-auto bg-light text-secondary rounded-circle" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-building fa-2x"></i>
+                                    </div>
+                                }
+                            </div>
+
+                            @* Content *@
+                            <div class="col-md-7 border-start ps-4">
+                                <h3 class="h5 fw-bold text-dark">@item.Role</h3>
+                                <p class="text-primary mb-1">@item.CompanyName</p>
+                                <p class="small text-muted mb-2">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    @item.StartDate.ToShortDateString() - @(item.EndDate.HasValue? item.EndDate.Value.ToShortDateString() : "Present")
+                                </p>
+                                <p class="text-break mb-0">
+                                    @(item.Description.Length > 150 ? item.Description.Substring(0, 150) + "..." : item.Description)
+                                </p>
+                            </div>
+
+                            @* Actions *@
+                            <div class="col-md-3 text-md-end text-center">
+                                <div class="d-grid gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-edit me-1"></i> Edit
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary d-none d-md-inline-block">
+                                        <i class="fas fa-info-circle me-1"></i> Details
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash me-1"></i> Delete
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom style to visually enhance the timeline layout */
+    .timeline-item {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        border-left: 5px solid var(--bs-primary); /* Primary color accent */
+        border-radius: .75rem !important;
+    }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+    /* On smaller screens, remove the border line */
+    @@media (max-width: 767.98px) {
+        .timeline-item .col-md-7 {
+            border-left: none !important;
+            padding-left: 0 !important;
+            margin-top: 1rem;
+        }
+
+        .timeline-item {
+            border-left: none !important;
+            border-top: 5px solid var(--bs-primary);
+        }
+    }
+
+</style>

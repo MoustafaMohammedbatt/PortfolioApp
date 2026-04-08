@@ -1,0 +1,160 @@
+﻿@model Portfolio.WebUI.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Create Profile";
+}
+
+<div class="container mt-4">
+    <h1 class="display-5 fw-bold mb-3">➕ Create New Profile</h1>
+    <p class="text-muted">Fill in the details below to create a new professional profile.</p>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data" asp-antiforgery="true">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Personal Information -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <strong>👤 Personal Information</strong>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" autocomplete="off" />
+                            <small class="text-muted">Your full name as displayed on your portfolio.</small>
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" autocomplete="off" />
+                            <small class="text-muted">Example: Full-Stack .NET Developer</small>
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Bio" class="form-label"></label>
+                            <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+                            <small class="text-muted">Brief description about who you are.</small>
+                            <span asp-validation-for="Bio" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <strong>📞 Contact Information</strong>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" type="email" autocomplete="off" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Phone" class="form-label"></label>
+                            <input asp-for="Phone" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Location" class="form-label"></label>
+                            <input asp-for="Location" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="Location" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-info text-white">
+                        <strong>🌐 Social Links</strong>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group mb-3">
+                            <label asp-for="LinkedInUrl" class="form-label"></label>
+                            <input asp-for="LinkedInUrl" class="form-control" placeholder="https://linkedin.com/in/ali-hani" />
+                            <span asp-validation-for="LinkedInUrl" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="GitHubUrl" class="form-label"></label>
+                            <input asp-for="GitHubUrl" class="form-control" placeholder="https://github.com/username" />
+                            <span asp-validation-for="GitHubUrl" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Media Uploads -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <strong>📁 Media Upload</strong>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ImageFile" class="form-label">Profile Image</label>
+                            <input asp-for="ImageFile" type="file" accept="image/png, image/jpeg" class="form-control" />
+
+                            <div class="mt-2">
+                                <img id="imagePreview" src="#" alt="" style="max-height: 120px; display:none; border-radius:10px;" />
+                            </div>
+
+                            <span asp-validation-for="ImageFile" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CvFile" class="form-label">CV File</label>
+                            <input asp-for="CvFile" type="file" accept=".pdf,.doc,.docx" class="form-control" />
+                            <small class="text-muted">Allowed formats: PDF, DOC, DOCX</small>
+                            <span asp-validation-for="CvFile" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group text-end">
+                    <button type="submit" class="btn btn-success btn-lg">Create Profile</button>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg">Back to List</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Preview Image Before Upload
+        const imageInput = document.querySelector('input[name="ImageFile"]');
+        const preview = document.getElementById("imagePreview");
+
+        imageInput?.addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                preview.src = event.target.result;
+                preview.style.display = "block";
+            };
+
+            reader.readAsDataURL(file);
+        });
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

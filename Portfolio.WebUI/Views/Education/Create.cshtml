@@ -1,0 +1,96 @@
+﻿@model Portfolio.WebUI.ViewModels.EducationViewModel
+
+@{
+    ViewData["Title"] = "Add New Education";
+}
+
+<div class="container py-5">
+
+    <h1 class="display-4 fw-bold text-center mb-4 text-success">Add New Education Record 🎓</h1>
+    <p class="text-center text-muted mb-5">
+        Document your academic achievements, degrees, and training.
+    </p>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow-lg p-md-5 p-3 border-0 rounded-4">
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row">
+
+                        <!-- LEFT COLUMN: Academic Details -->
+                        <div class="col-md-6">
+                            <h5 class="mb-3 text-secondary">Academic Credentials</h5>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Institution" class="form-control" placeholder="e.g., Harvard University" />
+                                <label asp-for="Institution">Institution / School Name</label>
+                                <span asp-validation-for="Institution" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="Degree" class="form-control" placeholder="e.g., Master of Science (M.S.)" />
+                                <label asp-for="Degree">Degree / Qualification</label>
+                                <span asp-validation-for="Degree" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-4">
+                                <input asp-for="FieldOfStudy" class="form-control" placeholder="e.g., Computer Science" />
+                                <label asp-for="FieldOfStudy">Field of Study</label>
+                                <span asp-validation-for="FieldOfStudy" class="text-danger small"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT COLUMN: Dates & GPA (Optional Fields) -->
+                        <div class="col-md-6 border-start border-md-0 pt-4 pt-md-0">
+                            <h5 class="mb-3 text-secondary">Timeline</h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label asp-for="StartDate" class="form-label fw-semibold">Start Date</label>
+                                        <input asp-for="StartDate" type="date" class="form-control" />
+                                        <span asp-validation-for="StartDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label asp-for="EndDate" class="form-label fw-semibold">End Date (Graduation)</label>
+                                        <input asp-for="EndDate" type="date" class="form-control" />
+                                        <span class="text-muted small d-block">Leave blank if currently enrolled.</span>
+                                        <span asp-validation-for="EndDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                       
+
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">
+                            <i class="fas fa-times me-2"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success px-4 rounded-pill shadow-sm">
+                            <i class="fas fa-save me-2"></i> Create Education Record
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

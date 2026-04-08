@@ -1,0 +1,71 @@
+﻿@model Portfolio.WebUI.ViewModels.ContactMessageViewModel
+
+@{
+    ViewData["Title"] = $"Message Details: {Model.Subject}";
+}
+
+<div class="row pt-4">
+    <div class="col-12">
+        <h1 class="display-5 text-dark mb-4">
+            <i class="fas fa-eye text-primary me-2"></i> @ViewData["Title"]
+        </h1>
+        <hr />
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light py-3">
+                <h4 class="mb-0 text-primary fw-bold">Message Overview</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 text-muted">Sent:</dt>
+                    <dd class="col-sm-9">
+                        <i class="fas fa-clock me-1"></i> @Model.SentAt.ToString("g")
+                    </dd>
+
+                    <dt class="col-sm-3 text-muted">Subject:</dt>
+                    <dd class="col-sm-9 fw-bold">@Model.Subject</dd>
+
+                    <dt class="col-sm-3 text-muted">From:</dt>
+                    <dd class="col-sm-9">
+                        <i class="fas fa-user me-1"></i> @Model.Name
+                    </dd>
+
+                    <dt class="col-sm-3 text-muted">Email:</dt>
+                    <dd class="col-sm-9">
+                        <i class="fas fa-envelope me-1"></i>
+                        <a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light py-3">
+                <h4 class="mb-0 text-dark fw-bold">Full Message Content</h4>
+            </div>
+            <div class="card-body bg-white">
+                <blockquote class="blockquote">
+                    <p class="mb-0 text-break">@Model.Message</p>
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i> Back to List
+            </a>
+
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                <i class="fas fa-trash-alt me-2"></i> Delete Message
+            </a>
+
+            <a href="mailto:@Model.Email" class="btn btn-success">
+                <i class="fas fa-reply me-2"></i> Reply to Sender
+            </a>
+        </div>
+    </div>
+</div>
